@@ -1,0 +1,12 @@
+{
+  "name": "miguel-the-collector",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.44.4",
+    "formidable": "^3.5.1"
+  }
+}

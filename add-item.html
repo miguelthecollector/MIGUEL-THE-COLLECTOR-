@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Add a new collectible item to Miguel The Collector." />
+  <title>Add Item — Miguel The Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .add-item-wrap{max-width:680px;margin:60px auto;padding:0 20px 80px}
+    .add-item-wrap h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1;margin-bottom:8px}
+    .add-item-wrap .eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:16px}
+    .form-card{background:#fff;border:1px solid var(--line);padding:40px}
+    .form-group{margin-bottom:24px}
+    .form-group label{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:8px;text-transform:uppercase}
+    .form-group input,.form-group select,.form-group textarea{
+      width:100%;border:1px solid var(--line);padding:12px 14px;font:inherit;font-size:14px;background:#faf9f7;
+      transition:border-color .15s;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+      outline:none;border-color:var(--gold);background:#fff;
+    }
+    .form-group textarea{min-height:110px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .upload-area{
+      border:2px dashed var(--line);padding:30px;text-align:center;cursor:pointer;
+      background:#faf9f7;transition:border-color .15s,background .15s;position:relative;
+    }
+    .upload-area:hover,.upload-area.drag-over{border-color:var(--gold);background:#fffdf5}
+    .upload-area input[type="file"]{
+      position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+    }
+    .upload-area .upload-icon{font-size:32px;margin-bottom:8px;display:block}
+    .upload-area .upload-label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+    .upload-area .upload-hint{font-size:11px;color:var(--gray)}
+    .upload-preview{margin-top:14px;display:none}
+    .upload-preview img{max-width:200px;max-height:180px;border:1px solid var(--line);display:block;margin:0 auto}
+    .upload-preview .file-name{font-size:11px;color:var(--gray);margin-top:6px;text-align:center}
+    .submit-btn{
+      width:100%;padding:16px;background:var(--black);color:#fff;border:none;
+      font-size:12px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:background .15s;
+    }
+    .submit-btn:hover:not(:disabled){background:#333}
+    .submit-btn:disabled{opacity:.5;cursor:not-allowed}
+    .form-feedback{
+      padding:14px 16px;margin-bottom:24px;font-size:13px;font-weight:600;display:none;
+    }
+    .form-feedback.success{background:#e9f7ef;border-left:4px solid #27ae60;color:#1a7a42}
+    .form-feedback.error{background:#fdecea;border-left:4px solid var(--red);color:var(--red)}
+    .progress-bar{height:3px;background:var(--gold);width:0;transition:width .3s;display:none}
+    .char-count{font-size:10px;color:var(--gray);text-align:right;margin-top:4px}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr}.form-card{padding:24px}}
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    <span>100% AUTHENTIC COLLECTIBLES</span>
+    <span class="dot">•</span>
+    <span>NEW ITEMS ADDED WEEKLY</span>
+    <span class="dot">•</span>
+    <span>SECURE CHECKOUT</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Miguel The Collector home">
+      <div class="brand-mark">M</div>
+      <div>
+        <strong>MIGUEL</strong>
+        <span>THE COLLECTOR</span>
+      </div>
+    </a>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+
+    <nav id="mainNav">
+      <a href="/#shop">Shop</a>
+      <a href="/#market">AI Market Value</a>
+      <a href="/#authentication">Authentication</a>
+      <a href="/#live">Live Shows</a>
+      <a href="/#about">About</a>
+      <a href="/add-item" style="color:var(--gold);font-weight:700">+ Add Item</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary" href="/" style="font-size:11px;padding:10px 18px;text-decoration:none">← BACK TO SHOP</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="add-item-wrap">
+      <p class="eyebrow">ADMIN — INVENTORY</p>
+      <h1>ADD NEW ITEM</h1>
+      <p style="color:var(--gray);margin-bottom:32px;font-size:14px">Upload an image and enter the item details. The image is stored securely in Supabase Storage.</p>
+
+      <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+      <div id="progressBar" class="progress-bar"></div>
+
+      <form class="form-card" id="addItemForm" novalidate>
+
+        <div class="form-group">
+          <label for="itemTitle">Item Title *</label>
+          <input
+            type="text"
+            id="itemTitle"
+            name="title"
+            placeholder="e.g. Shohei Ohtani Graded Rookie Card"
+            maxlength="120"
+            required
+            autocomplete="off"
+          />
+          <div class="char-count"><span id="titleCount">0</span>/120</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemCategory">Category *</label>
+            <select id="itemCategory" name="category" required>
+              <option value="">Select a category…</option>
+              <option>Baseball Cards</option>
+              <option>Basketball Cards</option>
+              <option>Football Cards</option>
+              <option>Signed Jerseys</option>
+              <option>Memorabilia</option>
+              <option>Comics</option>
+              <option>Collectibles</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemPrice">Price (USD) *</label>
+            <input
+              type="number"
+              id="itemPrice"
+              name="price"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDescription">Description</label>
+          <textarea
+            id="itemDescription"
+            name="description"
+            placeholder="Authentication details, condition, certification number, any other notes…"
+            maxlength="1000"
+          ></textarea>
+          <div class="char-count"><span id="descCount">0</span>/1000</div>
+        </div>
+
+        <div class="form-group">
+          <label>Item Image</label>
+          <div class="upload-area" id="uploadArea">
+            <input
+              type="file"
+              id="itemImage"
+              name="image"
+              accept="image/jpeg,image/png,image/gif,image/webp"
+              aria-label="Choose item image"
+            />
+            <span class="upload-icon" aria-hidden="true">🖼️</span>
+            <span class="upload-label">Click or drag &amp; drop an image here</span>
+            <span class="upload-hint">JPEG, PNG, GIF or WebP — max 10 MB</span>
+          </div>
+          <div class="upload-preview" id="uploadPreview">
+            <img id="previewImg" src="" alt="Image preview" />
+            <div class="file-name" id="previewName"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          UPLOAD &amp; ADD ITEM
+        </button>
+
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand">
+      <div class="brand-mark">M</div>
+      <div><strong>MIGUEL</strong><span>THE COLLECTOR</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="/#shop">Shop</a>
+      <a href="/#market">Market Value</a>
+      <a href="/#authentication">Authentication</a>
+      <a href="/#live">Live Shows</a>
+    </div>
+    <p>© 2026 Miguel The Collector. All rights reserved.</p>
+  </footer>
+
+  <script src="add-item.js"></script>
+  <script>
+    // Mobile nav toggle
+    document.getElementById('mobileMenu').addEventListener('click', function () {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Shohei Ohtani Graded Rookie Card",
+    "category": "Baseball Cards",
+    "description": "PSA graded Shohei Ohtani rookie card. Certification number available on listing.",
+    "price": 249,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Dennis Rodman Signed Chicago Jersey",
+    "category": "Signed Jerseys",
+    "description": "Beckett hologram included. Dennis Rodman signed Chicago Bulls jersey.",
+    "price": 329,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "title": "Shaquille O'Neal Autographed Card",
+    "category": "Basketball Cards",
+    "description": "Beckett authenticated. Encapsulated and authenticated Shaq autograph card.",
+    "price": 179,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 4,
+    "title": "Fernando Tatis Jr. Signed Jersey",
+    "category": "Signed Jerseys",
+    "description": "Beckett serial-numbered hologram. Fernando Tatis Jr. authenticated signed jersey.",
+    "price": 289,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 5,
+    "title": "Elly De La Cruz Signed Baseball Bat",
+    "category": "Memorabilia",
+    "description": "JSA authenticated signed baseball bat. Hot item with rising market trend.",
+    "price": 399,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 6,
+    "title": "Michael Jordan Graded Card",
+    "category": "Basketball Cards",
+    "description": "PSA graded Michael Jordan card. One of the most iconic players in basketball history.",
+    "price": 219,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 7,
+    "title": "Hulk Hogan & Ric Flair Signed Belt",
+    "category": "Memorabilia",
+    "description": "Schwartz Sports authentication. Dual-signed championship belt — rare collectible.",
+    "price": 749,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": 8,
+    "title": "Vintage Amazing Spider-Man Comic",
+    "category": "Comics",
+    "description": "Raw condition. Vintage Amazing Spider-Man comic; condition shown in listing photos.",
+    "price": 95,
+    "image_url": null,
+    "image_path": null,
+    "created_at": "2026-01-01T00:00:00Z"
+  }
+]
