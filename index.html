@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Miguel The Collector - authenticated sports memorabilia, cards, jerseys, comics and collectibles." />
+  <title>Miguel The Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">
+    <span>100% AUTHENTIC COLLECTIBLES</span>
+    <span class="dot">•</span>
+    <span>NEW ITEMS ADDED WEEKLY</span>
+    <span class="dot">•</span>
+    <span>SECURE CHECKOUT</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Miguel The Collector home">
+      <div class="brand-mark">M</div>
+      <div>
+        <strong>MIGUEL</strong>
+        <span>THE COLLECTOR</span>
+      </div>
+    </a>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+
+    <nav id="mainNav">
+      <a href="#shop">Shop</a>
+      <a href="#market">AI Market Value</a>
+      <a href="#authentication">Authentication</a>
+      <a href="#live">Live Shows</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="searchButton" aria-label="Search">⌕</button>
+      <button class="cart-button" id="cartButton">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">AUTHENTIC • VERIFIED • COLLECTIBLE</p>
+        <h1>OWN A PIECE<br>OF THE LEGACY.</h1>
+        <p class="hero-copy">Signed jerseys, graded cards, memorabilia and rare collectibles—backed by trusted authentication.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#shop">SHOP COLLECTION</a>
+          <a class="btn btn-secondary" href="#market">CHECK MARKET VALUE</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>250+</strong><span>Items Available</span></div>
+          <div><strong>100%</strong><span>Authenticity Focused</span></div>
+          <div><strong>AI</strong><span>Market Price Insights</span></div>
+        </div>
+      </div>
+      <div class="hero-card-stack" aria-hidden="true">
+        <div class="display-card card-a"><span>MLB</span><strong>OHTANI</strong><small>ROOKIE CARD</small></div>
+        <div class="display-card card-b"><span>NBA</span><strong>RODMAN</strong><small>SIGNED JERSEY</small></div>
+        <div class="display-card card-c"><span>NFL</span><strong>LEGENDS</strong><small>AUTOGRAPHED</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="authentication">
+      <div class="trust-copy">
+        <span class="shield">✓</span>
+        <div><strong>AUTHENTICITY COMES FIRST</strong><p>Items include certification details when applicable.</p></div>
+      </div>
+      <div class="auth-logos">
+        <span>PSA</span><span>JSA</span><span>BECKETT</span><span>FANATICS</span><span>SGC</span>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">CURATED INVENTORY</p>
+          <h2>SHOP THE COLLECTION</h2>
+        </div>
+        <button class="text-button" id="viewAll">VIEW ALL ITEMS →</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="category-pills" id="categoryPills"></div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="value">Best Value</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="market-section" id="market">
+      <div class="market-copy">
+        <p class="eyebrow">SMART COLLECTING</p>
+        <h2>AI-POWERED<br>MARKET VALUE</h2>
+        <p>Each listing can show a calculated market range based on recent sales, condition, grading, authentication and demand.</p>
+        <div class="market-features">
+          <div><span>01</span><p><strong>Recent Sales</strong><br>Compare similar sold items.</p></div>
+          <div><span>02</span><p><strong>Price Trend</strong><br>See rising, stable or falling demand.</p></div>
+          <div><span>03</span><p><strong>Value Score</strong><br>Know how your price compares to market.</p></div>
+        </div>
+      </div>
+      <div class="analyzer">
+        <div class="analyzer-head">
+          <div><span class="live-dot"></span> AI MARKET ANALYZER</div>
+          <small>DEMO MODE</small>
+        </div>
+        <label>Item title</label>
+        <input id="analyzerTitle" value="2023 Shohei Ohtani Graded Card" />
+        <div class="analyzer-row">
+          <div><label>Condition</label><select id="analyzerCondition"><option>Graded</option><option>Near Mint</option><option>Excellent</option><option>Good</option></select></div>
+          <div><label>Authentication</label><select id="analyzerAuth"><option>PSA</option><option>Beckett</option><option>JSA</option><option>SGC</option><option>None</option></select></div>
+        </div>
+        <button class="btn btn-primary analyzer-btn" id="analyzeButton">ANALYZE MARKET VALUE</button>
+        <div class="analysis-result" id="analysisResult">
+          <div class="result-label">ESTIMATED MARKET RANGE</div>
+          <div class="result-price">$185 – $240</div>
+          <div class="result-grid">
+            <div><span>Market Average</span><strong>$212</strong></div>
+            <div><span>Trend</span><strong class="positive">↑ 6.8%</strong></div>
+            <div><span>Confidence</span><strong>82%</strong></div>
+          </div>
+          <p>Demo estimate only. Production version will connect to approved marketplace data sources.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section live-section" id="live">
+      <div class="live-card">
+        <div>
+          <p class="eyebrow">LIVE AUCTIONS & GIVEAWAYS</p>
+          <h2>WATCH. BID. COLLECT.</h2>
+          <p>Join Miguel’s live shows for sports cards, signed memorabilia, mystery packs and special giveaways.</p>
+          <div class="live-actions">
+            <a class="btn btn-primary" href="#" onclick="event.preventDefault(); alert('Add your Whatnot live show link here.');">WATCH LIVE</a>
+            <a class="btn btn-secondary" href="#" onclick="event.preventDefault(); alert('Add your Instagram profile link here.');">FOLLOW ON INSTAGRAM</a>
+          </div>
+        </div>
+        <div class="schedule">
+          <span>LIVE SCHEDULE</span>
+          <strong>MONDAY – FRIDAY</strong>
+          <b>11:00 AM ET</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div>
+        <p class="eyebrow dark">ABOUT THE BRAND</p>
+        <h2>MIGUEL THE COLLECTOR</h2>
+      </div>
+      <p>Built for collectors who care about authenticity, fair pricing and finding items with a story. Every listing is presented clearly, with certification information and market-value guidance when available.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand">
+      <div class="brand-mark">M</div>
+      <div><strong>MIGUEL</strong><span>THE COLLECTOR</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="#shop">Shop</a><a href="#market">Market Value</a><a href="#authentication">Authentication</a><a href="#live">Live Shows</a>
+    </div>
+    <p>© 2026 Miguel The Collector. All rights reserved.</p>
+  </footer>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close-modal>×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside>
+      <div class="drawer-head"><h3>YOUR CART</h3><button data-close-cart>×</button></div>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn btn-primary checkout-button" id="checkoutButton">CHECKOUT</button>
+    </aside>
+  </div>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" placeholder="Search cards, players, jerseys..." />
+    <button id="closeSearch">×</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
