@@ -158,15 +158,24 @@
         return showFeedback('error', 'Failed to save item: ' + (itemData.error || 'Unknown error.'));
       }
 
-      var successMsg = '✓ Item "' + title + '" added successfully!';
+      var successText = '\u2713 Item "' + title + '" added successfully!';
       if (itemData.warning) {
-        successMsg += ' Note: ' + itemData.warning;
-      }
-      if (imageUrl) {
-        successMsg += ' Image URL: <a href="' + imageUrl + '" target="_blank" rel="noopener noreferrer">View image</a>';
+        successText += ' Note: ' + itemData.warning;
       }
 
-      showFeedback('success', successMsg);
+      showFeedback('success', successText);
+
+      // Append image link programmatically to avoid XSS via innerHTML
+      if (imageUrl) {
+        var link = document.createElement('a');
+        link.href = imageUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'View uploaded image';
+        link.style.marginLeft = '6px';
+        feedback.appendChild(document.createTextNode(' \u2014 '));
+        feedback.appendChild(link);
+      }
       form.reset();
       titleCount.textContent = '0';
       descCount.textContent = '0';
@@ -184,7 +193,7 @@
   // ── Helpers ─────────────────────────────────────────────────────────────────
   function showFeedback(type, message) {
     feedback.className = 'form-feedback ' + type;
-    feedback.innerHTML = message;
+    feedback.textContent = message;
     feedback.style.display = 'block';
     feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }

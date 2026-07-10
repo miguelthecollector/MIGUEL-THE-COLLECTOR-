@@ -17,6 +17,18 @@ const { getAdminClient } = require('../lib/supabaseAdmin');
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
 
+/**
+ * Extracts and sanitizes a file extension from the original filename.
+ * Falls back to 'jpg' if the extension is missing or invalid.
+ * @param {string|null|undefined} filename
+ * @returns {string}
+ */
+function normalizeExtension(filename) {
+  if (!filename) return 'jpg';
+  const ext = filename.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '');
+  return ext || 'jpg';
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGIN || '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -62,8 +74,7 @@ module.exports = async function handler(req, res) {
 
   // Build a unique storage path
   const bucket = process.env.SUPABASE_BUCKET || 'item-images';
-  const rawExt = (file.originalFilename || 'image').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-  const storagePath = `items/${Date.now()}-${Math.random().toString(36).slice(2)}.${rawExt}`;
+  const storagePath = `items/${Date.now()}-${Math.random().toString(36).slice(2)}.${normalizeExtension(file.originalFilename)}`;
 
   let supabase;
   try {

@@ -25,6 +25,17 @@ function readLocalItems() {
   }
 }
 
+/**
+ * Returns true if the given value is a valid non-negative price.
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+function isValidPrice(value) {
+  if (value === undefined || value === null || value === '') return false;
+  const n = Number(value);
+  return !isNaN(n) && n >= 0;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGIN || '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -70,7 +81,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: '"title" is required.' });
     }
     const numericPrice = Number(price);
-    if (price === undefined || price === null || isNaN(numericPrice) || numericPrice < 0) {
+    if (!isValidPrice(price)) {
       return res.status(400).json({ error: '"price" must be a non-negative number.' });
     }
 
