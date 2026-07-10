@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Miguel The Collector — Website MVP
 
 This is a working front-end website prototype for your collectibles business.
